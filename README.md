@@ -50,7 +50,7 @@ Tanki X hulls (renamed to fit Tanki):
 | **titan**        |              |             |            | ?            |               |          |        |         |         |         |
 | **mammoth**      |              | ?           |            |              |               |          |        |         | ?       |         |
 
-I CBA to list turrets, sorry
+I CBA to list turrets from Tanki X, sorry
   
 | **drone\skin**   | **default**  | **XT** |
 |:----------------:|:------------:|:------:|
