@@ -2,17 +2,8 @@ import sys
 import os
 from PIL import Image
 
-# Neutral brightness for transparent (paint) areas.
-# Try (128, 128, 128) first, or (255, 255, 255) if paint looks too dark.
+# Try (128, 128, 128) first; if the paint looks too dark in-game, change to (255, 255, 255)
 FILL_RGB = (128, 128, 128)
-
-# Pixels with alpha at or below this value are treated as fully transparent.
-# Raise to 25-30 if faint dark speckles still remain.
-ALPHA_THRESHOLD = 15
-
-# Semi-transparent pixels below this alpha that are nearly pure black get cleaned up.
-FRINGE_ALPHA_MAX = 128
-DARK_RGB_MAX = 20
 
 def fix_file(file_path):
     file_path = file_path.strip().strip('"')
@@ -25,24 +16,21 @@ def fix_file(file_path):
         pixels = img.load()
         width, height = img.size
 
-        cleaned_transparent = 0
-        cleaned_fringe = 0
+        transparent_count = 0
+        black_transparent_count = 0
 
         for y in range(height):
             for x in range(width):
                 r, g, b, a = pixels[x, y]
-
-                if a <= ALPHA_THRESHOLD:
+                if a == 0:
+                    transparent_count += 1
+                    if r == 0 and g == 0 and b == 0:
+                        black_transparent_count += 1
                     pixels[x, y] = (*FILL_RGB, 0)
-                    cleaned_transparent += 1
-                elif a < FRINGE_ALPHA_MAX and max(r, g, b) <= DARK_RGB_MAX:
-                    pixels[x, y] = (*FILL_RGB, a)
-                    cleaned_fringe += 1
 
         img.save(file_path, format="WEBP", lossless=True, exact=True)
         print(f"Fixed: {file_path}")
-        print(f"  Transparent/noise pixels fixed: {cleaned_transparent}")
-        print(f"  Dark edge fringe pixels fixed:  {cleaned_fringe}\n")
+        print(f"  Transparent pixels: {transparent_count} (were pure black: {black_transparent_count})\n")
     except Exception as e:
         print(f"Error processing {file_path}: {e}\n")
 
