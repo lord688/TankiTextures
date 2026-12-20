@@ -1,2 +1,8 @@
-object.3ds
-*blend
+turrets/**/object.3ds
+hulls/**/object.3ds
+*.blend
+*.blend1
+turret.png
+turret.jpg
+hull.png
+hull.jpg
