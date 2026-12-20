@@ -2,9 +2,8 @@ import sys
 import os
 from PIL import Image
 
-# Neutral gray for all transparent (paint) areas.
-# Lower (e.g. 64-85) prevents bright specks on dark paints; raise to 110-128 if paint looks too dim.
-FILL_RGB = (80, 80, 80)
+# Try (110, 110, 110) first; if the paint looks too dark in-game, change to (255, 255, 255)
+FILL_RGB = (110, 110, 110)
 
 def fix_file(file_path):
     file_path = file_path.strip().strip('"')
@@ -17,18 +16,21 @@ def fix_file(file_path):
         pixels = img.load()
         width, height = img.size
 
-        fixed_count = 0
+        transparent_count = 0
+        black_transparent_count = 0
 
         for y in range(height):
             for x in range(width):
                 r, g, b, a = pixels[x, y]
                 if a == 0:
+                    transparent_count += 1
+                    if r == 0 and g == 0 and b == 0:
+                        black_transparent_count += 1
                     pixels[x, y] = (*FILL_RGB, 0)
-                    fixed_count += 1
 
         img.save(file_path, format="WEBP", lossless=True, exact=True)
         print(f"Fixed: {file_path}")
-        print(f"  Transparent pixels reset to {FILL_RGB}: {fixed_count}\n")
+        print(f"  Transparent pixels: {transparent_count} (were pure black: {black_transparent_count})\n")
     except Exception as e:
         print(f"Error processing {file_path}: {e}\n")
 
