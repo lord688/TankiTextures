@@ -80,7 +80,7 @@
 | **terminator**    | +            |         |
 | **B0-NK**         | +            | +       |
 | **tomato_gun**    | +            |         |
-| **snowman**       | +            |         |
+| **snowman**       | +++          |         |
 | **juggernaut**    | +            |         |
 | **ufo**           | +            |         |  
 
