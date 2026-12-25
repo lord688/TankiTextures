@@ -1,3 +1,8 @@
+## License & Usage
+You are welcome to use these resources by loading them directly via `raw.githubusercontent.com`
+**Please do not download, re-host, or bundle these files into your own projects, except for forks.**
+See the [LICENSE](LICENSE) file for the full terms.
+
 `+` - скин есть в базе  
 `-` - скин не существует (либо просто пробел)  
 `?` - скина нет в базе (лмбо просто пробел)  
